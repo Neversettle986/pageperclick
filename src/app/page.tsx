@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -70,12 +71,14 @@ export default function Home() {
             >
               <div className="relative w-fit">
                 <Link href="/">
-                  <motion.img
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: "spring", stiffness: 350, damping: 15 }}
+                  <Image
                     src="/header.png"
                     alt="Page Per Click Logo"
-                    className="inline-block mt-0 md:mt-4 w-28 h-20 md:w-40 md:h-20 object-contain cursor-pointer"
+                    width={160}
+                    height={80}
+                    priority
+                    sizes="(max-width: 768px) 112px, 160px"
+                    className="inline-block mt-0 md:mt-4 w-28 h-auto md:w-40 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
                   />
                 </Link>
               </div>
@@ -111,10 +114,14 @@ export default function Home() {
               style={{ animationDelay: "0.2s" }}
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl blur-3xl animate-pulse-glow" />
-              <img
+              <Image
                 src="/hero-modern.webp"
                 alt="Digital marketing dashboard with analytics and growth charts"
-                className="rounded-2xl shadow-2xl relative z-10 border border-primary/20 transition-transform duration-500 hover:scale-[1.01]"
+                width={1920}
+                height={1080}
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="w-full h-auto rounded-2xl shadow-2xl relative z-10 border border-primary/20 transition-transform duration-500 hover:scale-[1.01]"
               />
               <motion.div
                 whileHover={{ scale: 1.08 }}

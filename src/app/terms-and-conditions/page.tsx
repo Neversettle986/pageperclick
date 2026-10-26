@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Page Per Click",
@@ -18,10 +19,14 @@ export default function TermsAndConditionsPage() {
       <header>
         <div className="container mx-auto px-6 md:px-4 py-5 md:py-10">
           <Link href="/">
-            <img
+            <Image
               src="/header.png"
               alt="Page Per Click Logo"
-              className="inline-block mt-0 md:mt-4 w-28 h-20 md:w-40 md:h-20 object-contain"
+              width={160}
+              height={80}
+              priority
+              sizes="(max-width: 768px) 112px, 160px"
+              className="inline-block mt-0 md:mt-4 w-28 h-auto md:w-40 object-contain"
             />
           </Link>
         </div>

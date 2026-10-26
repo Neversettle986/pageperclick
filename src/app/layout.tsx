@@ -9,6 +9,7 @@ const montserrat = Montserrat({
   weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 const poppins = Poppins({
@@ -16,6 +17,7 @@ const poppins = Poppins({
   weight: ["600", "700"],
   variable: "--font-heading",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -58,8 +60,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${montserrat.variable} ${poppins.variable}`}>
       <head>
-        {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.clarity.ms" />
+
+        {/* Google Tag Manager - lazyOnload to prioritize LCP and main-thread responsiveness */}
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -68,8 +75,8 @@ export default function RootLayout({
             })(window,document,'script','dataLayer','GTM-NPXGTC5Q');
           `}
         </Script>
-        {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        {/* Microsoft Clarity - lazyOnload */}
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
